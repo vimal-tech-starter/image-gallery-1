@@ -1,0 +1,29 @@
+.controls {
+    text-align: right;
+    margin: 10px 20px;
+}
+
+.controls button,
+#viewAll {
+    background: var(--button-color);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.controls button:hover,
+#viewAll:hover {
+    background: var(--button-hover);
+    transform: translateY(-2px);
+}
+
+#viewAll {
+    background: #ff7043;
+}
