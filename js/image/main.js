@@ -1,4 +1,3 @@
-// App.Main - entrypoint
 (async () => {
     const repoOwner = "vimal-tech-starter";
     const repoName = "ganesha-images-2025";
@@ -9,4 +8,5 @@
     App.Gallery.buildGallery(folderImages);
     App.Gallery.initToggle();
     App.DarkMode.init();
+    App.Lightbox.init(); // ✅ initialize here
 })();

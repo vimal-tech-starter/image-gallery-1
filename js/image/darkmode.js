@@ -1,29 +1,44 @@
-// App.DarkMode - handles dark/light mode toggle
+// App.DarkMode - toggle dark/light theme
 window.App = window.App || {};
 App.DarkMode = (() => {
-    function init() {
-        const darkToggle = document.getElementById("darkModeToggle");
-        if (!darkToggle) return;
+  let darkToggleButtons;
 
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const savedTheme = localStorage.getItem("theme");
+  function init() {
+    // Support multiple toggle buttons anywhere
+    darkToggleButtons = document.querySelectorAll(".dark-mode-toggle, #darkModeToggle");
 
-        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-            document.body.classList.add("dark-mode");
-            darkToggle.textContent = "☀️";
-        }
+    if (!darkToggleButtons.length) return;
 
-        darkToggle.onclick = () => {
-            document.body.classList.toggle("dark-mode");
-            if (document.body.classList.contains("dark-mode")) {
-                localStorage.setItem("theme", "dark");
-                darkToggle.textContent = "☀️";
-            } else {
-                localStorage.setItem("theme", "light");
-                darkToggle.textContent = "🌙";
-            }
-        };
+    // Load saved theme or system preference
+    if (
+      localStorage.getItem("theme") === "dark" ||
+      (!localStorage.getItem("theme") &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      document.body.classList.add("dark-mode");
+      updateButtons("dark");
+    } else {
+      updateButtons("light");
     }
 
-    return { init };
+    // Add click events to all buttons
+    darkToggleButtons.forEach(btn => {
+      btn.addEventListener("click", toggle);
+    });
+  }
+
+  function toggle() {
+    document.body.classList.toggle("dark-mode");
+    const mode = document.body.classList.contains("dark-mode") ? "dark" : "light";
+    localStorage.setItem("theme", mode);
+    updateButtons(mode);
+  }
+
+  function updateButtons(mode) {
+    darkToggleButtons.forEach(btn => {
+      btn.textContent = mode === "dark" ? "☀️" : "🌙";
+    });
+  }
+
+  return { init };
 })();
